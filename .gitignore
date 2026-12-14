@@ -1,0 +1,35 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+kaggle.json
+.kaggle/
+*.pem
+*.key
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local datasets and experiment artifacts
+/4_dataset/
+data/
+checkpoints/
+checkpoint-*/
+outputs/
+inference_outputs/
+eval_outputs/
+eval_results_selected_metrics/
+wandb/
+*.parquet
+*.pt
+*.pth
+*.safetensors
+
+# OS metadata
+Thumbs.db
+.DS_Store
