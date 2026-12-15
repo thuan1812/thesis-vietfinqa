@@ -63,7 +63,7 @@ The final **111,782 QA pairs** are available on **Kaggle**:
 - **Segmentation subset**: 59,268 pairs from 15,630 articles
 - **Summarization subset**: 52,514 pairs from 17,692 articles
 
-**Download**: [VietFinQA on Kaggle](https://www.kaggle.com/datasets/tiam4tt/vietfinqa)
+**Download**: [VietFinQA on Kaggle](https://www.kaggle.com/datasets/thuanhuynh2004/vietfinqa)
 
 ## Structure
 

@@ -16,7 +16,7 @@ The three published checkpoints are generators fine-tuned on the merged VietFinQ
 
 ## Data and methodology
 
-The data pipeline collected **107,200** articles from Báo Đầu tư and VnEconomy, cleaned and filtered the articles, and built question contexts in two ways. Greedy z-score semantic segmentation produced local passages, and Gemini 2.5 Flash produced article-level summaries. Gemini 2.5 Flash generated the questions and answers. GPT-4.1 Mini assessed the generated pairs against five criteria before filtering. The merged dataset contains Factoid (58.2%), Summary (33.0%), Comparison (5.5%), and Verification (3.3%) questions. [Construction pipeline](0_dataset_construction/README.md) · [Corpus listing in the construction notes](https://www.kaggle.com/datasets/tiam4tt/vietfinqa)
+The data pipeline collected **107,200** articles from Báo Đầu tư and VnEconomy, cleaned and filtered the articles, and built question contexts in two ways. Greedy z-score semantic segmentation produced local passages, and Gemini 2.5 Flash produced article-level summaries. Gemini 2.5 Flash generated the questions and answers. GPT-4.1 Mini assessed the generated pairs against five criteria before filtering. The merged dataset contains Factoid (58.2%), Summary (33.0%), Comparison (5.5%), and Verification (3.3%) questions. [Construction pipeline](0_dataset_construction/README.md)
 
 | Split | Segmentation | Summarization | Merged |
 | --- | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ The data pipeline collected **107,200** articles from Báo Đầu tư and VnEcon
 
 The splits are stratified by question type. Manual review kept **535 of 557** gold candidates that were answerable from the evidence and had direct, grounded reference answers. All gold results below use those 535 examples. The experiment CSVs use `url`, `title`, `time`, `context`, `question`, `answer`, and `question_type`. Place the relevant files under `4_dataset/data-segmentation/`, `4_dataset/data-summarization/`, or `4_dataset/data-merge/` for local work. The annotated merged split is named `gold_test_annotated.csv`.
 
-Download the original `train.csv` for [Segmentation](https://github.com/thuan1812/thesis-vietfinqa/releases/download/vietfinqa-train-v1/vietfinqa-train-segmentation.zip), [Summarization](https://github.com/thuan1812/thesis-vietfinqa/releases/download/vietfinqa-train-v1/vietfinqa-train-summarization.zip), or [Merged](https://github.com/thuan1812/thesis-vietfinqa/releases/download/vietfinqa-train-v1/vietfinqa-train-merge.zip). Extract the ZIP at the repository root to restore the CSV to its `4_dataset/` subdirectory. [Training splits release](https://github.com/thuan1812/thesis-vietfinqa/releases/tag/vietfinqa-train-v1)
+Download the experiment splits from [VietFinQA on Kaggle](https://www.kaggle.com/datasets/thuanhuynh2004/vietfinqa).
 
 ### Example questions and answers
 
@@ -179,6 +179,6 @@ The experiments use the merged configuration and one seed. Scores are point esti
 ## Reproduce the experiments
 
 1. **Construct the corpus.** Follow the [notebook execution guide](0_dataset_construction/NOTEBOOKS.md) and [pipeline requirements](0_dataset_construction/requirements.txt). Gemini-assisted steps use `GEMINI_API_KEY`. The QA quality stage uses `OPENAI_API_KEY`.
-2. **Train or run a baseline.** Open a notebook under [1_baseline](1_baseline/), install its dependencies, and set the paths for the matching `train.csv`, `val.csv`, and `test.csv`. The training splits are available from the linked release. A CUDA GPU is recommended for training.
+2. **Train or run a baseline.** Open a notebook under [1_baseline](1_baseline/), install its dependencies, and set the paths for the matching `train.csv`, `val.csv`, and `test.csv` downloaded from Kaggle. A CUDA GPU is recommended for training.
 3. **Train and evaluate an adapter.** Use the [training notebooks](2_proposed_method/TRAINING/) on a CUDA GPU with BF16 support. In the [batch inference scripts](2_proposed_method/INFERENCE/), configure the dataset, checkpoint, and output paths for your runtime and select `test` or `gold_test`. The reference merged gold script uses `gold_test_annotated.csv`. When using the supplied Llama adapter, set `TOKENIZER_MODEL` to the Hub ID of the [Llama 3.2-1B Merge checkpoint](https://huggingface.co/HTThuanHcmus/llama-3.2-1b-merge), which matches its metadata.
 4. **Score saved predictions.** Point the [local metrics notebook](3_evaluation/0_EVAL-local-metrics.ipynb) at the prediction CSVs. Run the [RAGAS notebook](3_evaluation/1_EVAL-ragas.ipynb) with `DEEPSEEK_API_KEY` for the evaluator-backed gold metrics.
